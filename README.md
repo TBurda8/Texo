@@ -81,7 +81,7 @@ Texo/
   tests/texo/ JUnit test suite
 ```
 
-## Future Roadmap
+## V1 Roadmap - Completed
 
 - [x] Define language grammar and syntax
 - [x] Implement lexer and tokenizer
@@ -102,6 +102,13 @@ CHANGELOG.md - changelog for texo
 LICENSE - MIT License
 examples/ - texo programs
 tests/ - tests for the language
+
+## Acknowledgments
+
+A particularly helpful source for some of the structure in Texo, mainly
+the idea of recursive parsing, the use of the ReturnSignal.java for 
+exiting functions, and to establish good environments, was Robert Nystroms's
+[Crafting Interpreters](https://craftinginterpreters.com/).
 
 ## Author
 

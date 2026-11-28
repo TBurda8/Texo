@@ -180,12 +180,14 @@ else is made a string. If no input is available, Texo produces a runtime error.
 
 ### 4.4 Conditional Statements
 
-Cconditionals must evaluate to booleans.
+Conditionals must evaluate to booleans.
 
 **Single-line form:**
 
 ```texo
-if condition, statement;
+if condition then
+   statement;
+end
 ```
 
 **Multiline form:**

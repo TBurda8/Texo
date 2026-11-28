@@ -1,3 +1,5 @@
+# Changelog
+
 All major Texo changes are in this document.
 
 ## [1.0.0] - 2026-11-28
