@@ -19,3 +19,9 @@ All major Texo changes are in this document.
 - Bash build, run, and test scripts
 - JUnit test suite
 - Language Specs and formal grammar
+
+## [1.0.1] - 2026-11-28
+
+### Added
+
+- Strings can now be concatenated, Small test release before larger features
