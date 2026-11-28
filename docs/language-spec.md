@@ -2,29 +2,27 @@
 # Texo Language Specification
 
 **Version:** 1.0.0  
-**Status:** In development
+**Status:** Version 1 Complete, Future features in development
 
 ## 1. Language Overview
 
 ### 1.1 Design
 
-Texo is a general-purpose programming language with lightweight syntax designed to be easy to read and understand.
+Texo is a general-purpose programming language with lightweight syntax designed 
+to be easy to read and understand.
 
-The language emphasizes minimal boilerplate, consistent constructs, implicit variable declarations, and explicitly terminated blocks. Many declarations and operations are organized around the `in` and `out` keywords.
+Texo source files use the .texo extension.
 
-Texo uses a **tree-walk interpreter written in Java**. Source code will be tokenized, parsed into an **abstract syntax tree (AST)**, and then interpreted.
-
-### 1.2 Language Characteristics
-
-*To be specified.*
+Source code will be tokenized, parsed into an abstract syntax tree,
+and then interpreted.
 
 ## 2. Lexical Structure
 
 ### 2.1 Whitespace
 
-Whitespace separates tokens and improves readability. Spaces, tabs, and line breaks are generally ignored except when needed to separate tokens.
+Spaces, tabs, carriage returns, and line breaks separate tokens and are otherwise ignored.
 
-Some declarations may have additional whitespace or line-placement requirements. These exceptions will be documented as the language develops.
+Texo does not use indentation to define blocks. Blocks end with the end keyword.
 
 ### 2.2 Comments
 
@@ -39,18 +37,19 @@ Multiline comments begin with `#/` and end with `/#`.
 ```texo
 #/
 This is a multiline comment.
-It can span several lines.
+It can have multiple lines.
 /#
 ```
 
 ### 2.3 Identifiers
 
-Identifiers name variables and functions. They are **case-sensitive** and cannot be reserved keywords.
+Identifiers name variables and functions. They are case-sensitive and cannot be reserved keywords.
 
 Current rules:
 
 - The first character must be a letter or underscore (`_`).
-- Subsequent characters may include letters, digits, and underscores.
+- Remaining characters can include letters, digits, and underscores.
+- Identifiers are case sensitive.
 - Reserved keywords cannot be used as identifiers.
 
 ### 2.4 Reserved Keywords
@@ -68,17 +67,21 @@ Current rules:
 | `while` | Begins a conditional loop |
 | `do` | Begins a loop body |
 | `put` | Reads user input |
-
-Additional keywords may be introduced during development.
+| 'true' | Boolean true value |
+| 'false' | Boolean false value |
 
 ### 2.5 Literals
 
 | Literal type | Examples |
 | --- | --- |
-| Integer | `0`, `10`, `23` |
-| Decimal | `3.14`, `0.5` |
+| Number | `0`, `10`, `0.5` |
 | String | `"Hello World!"` |
 | Boolean | `true`, `false` |
+
+All numbers are floating point values, and whole numbers are printed without a 
+trailing .0.
+
+Strings currently do not support line breaks or escape sequences. 
 
 ### 2.6 Operators and Delimiters
 
@@ -90,19 +93,21 @@ Additional keywords may be introduced during development.
 | `*` | Multiplication |
 | `/` | Division |
 | `==` | Equality comparison |
+| `!=` | Inequality comparison |
 | `>` | Greater-than comparison |
 | `<` | Less-than comparison |
+| `>=` | Greater-than or Equals comparison |
+| `<=` | Less-than or Equals comparison |
+| `!` | Negation |
 | `;` | Statement terminator |
 | `,` | Separator |
 | `(` `)` | Grouping |
 
-Additional operators and delimiters may be added later.
-
 ## 3. Expressions
 
-### 3.1 Arithmetic
+### 3.1 Value Types
 
-Texo will support standard arithmetic operations, including addition, subtraction, multiplication, and division.
+Texo uses numbers, strings, booleans, functions, and a internal empty return value.
 
 ### 3.2 Operator Precedence
 
@@ -126,6 +131,8 @@ Operators with equal precedence will be evaluated from left to right.
 Parentheses group expressions.
 
 ## 4. Statements
+
+Most statements end with semicolons. Block declarations and end keywords do not.
 
 ### 4.1 Variable Declarations
 
@@ -159,15 +166,21 @@ count = 10;
 count = count + 5;
 ```
 
-### 4.3 Output
+### 4.3 Output and Input
 
-The `print` statement evaluates an expression and displays its value.
+The `print` statement evaluates an expression and displays its value, with a line break after.
 
 ```texo
 print count;
 ```
 
+The 'put' statement reads line from input and assigns it to a variable. 
+True or false become booleans, numeric input becomes numbers, and everything
+else is made a string. If no input is available, Texo produces a runtime error.
+
 ### 4.4 Conditional Statements
+
+Cconditionals must evaluate to booleans.
 
 **Single-line form:**
 
@@ -187,30 +200,72 @@ end
 
 ### 4.5 Loops
 
-*Syntax and behavior to be specified.*
+A while loop repeats while its condition evaluates to true.
 
-### 4.6 Input
+## 5. Functions
 
-The `put` statement takes input. It automatically converts to boolean if the input
-is true or false, then converts to number for numbers, then to a string. 
+### 5.1 Declaration
 
-## 5. Types and Values
+Functions are declared at the top level with start.
 
-*To be specified.*
+```texo
+start multiply in(a, b)
+    out a * b;
+end
+```
 
-## 6. Scoping and Functions
+Functions without parameters can remove in.
 
-*To be specified.*
+```texo
+start greeting
+    print "Hello";
+end
+```
+
+Empty parameter lists like ```in()``` are valid.
+
+Nested function declarations are not supported.
+
+### 5.2 Calls and Return
+
+Functions are called with parentheses. Arguments are evaluated before the body, and must
+match the parameter count. The out keyword exits the function and supplies the result. 
+It cannot be used outside of functions, and if a function does not have it, the function
+returns a internal empty value.
+
+### 5.3 Scope
+
+Each function creates a local environment.
+
+Function parameters and assignments are stored locally. Functions can read values from their
+enclosing environment. Assignments in a function do not overwrite enclosing variables.
+
+Conditionals and loop bodies use the current environment and do not make separate scopes.
+
+### 5.4 Recursion
+
+Functions can call themselves recursively.
+
+## 6. Errors
+
+Texo reports three types of errors. Lexer, parser, and runtime. Location is included if possible.
 
 ## 7. Formal Grammar
 
 The canonical Texo grammar is maintained in
 [`docs/grammar.ebnf`](grammar.ebnf).
 
-Rules such as variable existence, function arity, and valid `out`
-placement are enforced during parsing or interpretation rather than
-by the formal grammar.
+Some rules cannot be represented in the grammar, like variable existence, argument counts, 
+operand types, and out placement.
 
-## 8. Error Handling
+## 8. Limitations
 
-*To be specified.*
+Texo V1 does not include:
+
+- Collection types
+- String concatenation
+- Logical and or or 
+- Modules or imports
+- Libraries
+- Nested functions
+- Block level scope

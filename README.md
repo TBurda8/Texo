@@ -2,46 +2,88 @@
 
 ## What Texo is
 
-Texo is a experimental intrepreted programming language built from scratch in Java as a CS final project. 
-Right now, it is a small readable language and uses a lexer, parser, ASTs, and a intrepreter. 
-Texo runs source files from the terminal.
+Texo is an experimental interpreted programming language built from scratch in Java as a CS final project. 
+Right now, it is a small readable language and uses a lexer, parser, ASTs, and a interpreter. 
+Texo programs run from ```.texo``` source files in the terminal.
 
 ![System diagram](docs/Project_Diagram.png)
 
 ## V1 Features
 
-Texo can currently use functions, variables, has error reporting, and uses a runtime enviroment for scope.
-It can also do the typical stuff you would expect a basic language to do, like math. 
-More documentation is in the docs folder.
+Texo V1 supports:
+
+- Numbers, strings, and booleans
+- Arithmetic and comparison
+- Implicitly declared variables
+- Conditionals
+- While loops
+- Input and output from the terminal
+- Functions with parameters and return values
+- Local function scope
+- Recursion
+- Single and Multi line comments
+- Lexer, Parser, and Runtime errors
+
+### Example
+
+```Texo
+start factorial in(number)
+    if number <= 1 then
+        out 1;
+    end
+    
+    out number * factorial(number - 1);
+end
+
+print factorial(5);
+```
+Output:
+```120```
 
 ## Tech Stack
 
 - **Language:** Bash / Java
-- **Libraries:** JUnit, JSL
+- **Libraries:** JUnit
 - **External tools:** IntelliJ Idea, Git, Github
 
 ## Setup
 
-Requirements: JDK 17+, Bash
+Requirements: JDK 17+, Bash, curl for downloading JUnit
+
+Clone the repo and run a example:
 
 ```bash
 git clone https://github.com/TBurda8/Texo
-cd texo
-javac -d out src/texo/*.java
-java -cp out texo.Main
-```
-
-## Usage
-
-```bash
-git clone https://github.com/TBurda8/Texo.git
 cd Texo
 ./scripts/run.sh examples/hello.texo
 ```
 
+Output: 
+
+```Welcome to Texo!```
+
+## Usage
+
+Build Texo: ```./scripts/build.sh```
+
+Run a Texo source file: ```./scripts/run.sh path/to/program.texo```
+
+Run all tests: ```./scripts/test.sh```
+
+## Project Structure
+
+```bash
+Texo/
+  docs/ Language specification, grammar, documentation
+  examples/ Example texo programs
+  scripts/ Build, run, and test scripts
+  src/texo/ Interpreter source code
+  tests/texo/ JUnit test suite
+```
+
 ## Future Roadmap
 
-- [x] Define languague grammar and syntax
+- [x] Define language grammar and syntax
 - [x] Implement lexer and tokenizer
 - [x] Develop parser
 - [x] Implement ASTs
@@ -55,6 +97,9 @@ cd Texo
 
 docs/language-spec.md - language syntax and grammar
 docs/design.md - design choices and reasoning
+docs/grammar.ebnf - formal grammar written in EBNF notation
+CHANGELOG.md - changelog for texo
+LICENSE - MIT License
 examples/ - texo programs
 tests/ - tests for the language
 
