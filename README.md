@@ -21,8 +21,8 @@ Texo V1 supports:
 - Functions with parameters and return values
 - Local function scope
 - Recursion
-- Single and Multi line comments
-- Lexer, Parser, and Runtime errors
+- Single-line and Multiline comments
+- Lexer, Parser, and Runtime error reporting
 
 ### Example
 
@@ -44,13 +44,13 @@ Output:
 
 - **Language:** Bash / Java
 - **Libraries:** JUnit
-- **External tools:** IntelliJ Idea, Git, Github
+- **External tools:** IntelliJ IDEA, Git, GitHub
 
 ## Setup
 
 Requirements: JDK 17+, Bash, curl for downloading JUnit
 
-Clone the repo and run a example:
+Clone the repo and run an example:
 
 ```bash
 git clone https://github.com/TBurda8/Texo
@@ -106,9 +106,9 @@ tests/ - tests for the language
 ## Acknowledgments
 
 A particularly helpful source for some of the structure in Texo, mainly
-the idea of recursive parsing, the use of the ReturnSignal.java for 
-exiting functions, and to establish good environments, was Robert Nystroms's
-[Crafting Interpreters](https://craftinginterpreters.com/).
+the idea of recursive-descent parsing, the use of the ReturnSignal.java for 
+exiting functions, and to establish good environments and scope,
+was Robert Nystrom's [Crafting Interpreters](https://craftinginterpreters.com/).
 
 ## Author
 

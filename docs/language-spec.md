@@ -119,16 +119,18 @@ Standard arithmetic precedence. Parentheses override the usual order of operatio
 | ! - | Unary Operators | right-to-left |
 | * / | Arithmetic Operators | left-to-right|
 | + - | Arithmetic Operators | left-to-right |
-
-
+| >, >=, <, <= | Comparison | left-to-right |
+| ==, != | Equality | left-to-right |
+| = | Assignment | right-to-left |
 
 ### 3.3 Operator Associativity
 
-Operators with equal precedence will be evaluated from left to right.
+Binary operators with equal precedence will be evaluated from left to right.
+Unary operators and assignment group from right to left.
 
 ### 3.4 Grouping
 
-Parentheses group expressions.
+Parentheses group expressions and override normal operator precedence.
 
 ## 4. Statements
 
