@@ -65,6 +65,14 @@ class InterpreterTest {
     }
 
     @Test
+    void evaluateAddition() {
+        assertEquals("One Two", evaluate("\"One\" + \" \" + \"Two\""));
+        assertEquals(5.0, evaluate("4 + 1"));
+        RuntimeError error = assertThrows(RuntimeError.class, () -> evaluate("\"hello\" + 2"));
+        assertEquals("Operator '+' requires two numbers or two strings.", error.getMessage());
+    }
+
+    @Test
     void evaluateComparison() {
         assertEquals(true, evaluate("10 >= 5"));
         assertEquals(false, evaluate("10 < 5"));

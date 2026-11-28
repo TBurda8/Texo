@@ -81,14 +81,16 @@ Current rules:
 All numbers are floating point values, and whole numbers are printed without a 
 trailing .0.
 
-Strings currently do not support line breaks or escape sequences. 
+Strings currently do not support line breaks or escape sequences. Strings can be concatenated
+with '+' operator. Both operands must be strings, combining with another value creates
+a runtime error.
 
 ### 2.6 Operators and Delimiters
 
 | Symbol | Purpose |
 | --- | --- |
 | `=` | Assignment |
-| `+` | Addition |
+| `+` | Addition and string concatenation |
 | `-` | Subtraction |
 | `*` | Multiplication |
 | `/` | Division |
@@ -267,7 +269,6 @@ operand types, and out placement.
 Texo V1 does not include:
 
 - Collection types
-- String concatenation
 - Logical and or or 
 - Modules or imports
 - Libraries

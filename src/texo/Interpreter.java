@@ -97,7 +97,7 @@ class Interpreter {
         Token operator = expression.operator();
 
         return switch (operator.type) {
-            case ADD -> requireNumber(operator, left) + requireNumber(operator, right);
+            case ADD -> add(operator, left, right);
             case SUBTRACT -> requireNumber(operator, left) - requireNumber(operator, right);
             case MULTIPLY -> requireNumber(operator, left) * requireNumber(operator, right);
             case DIVIDE -> divide(operator, left, right);
@@ -111,6 +111,18 @@ class Interpreter {
                     "Unsupported binary operator: " + operator.text
             );
         };
+    }
+
+    private Object add(Token operator, Object left, Object right) {
+        if (left instanceof Double leftNumber && right instanceof Double rightNumber) {
+            return leftNumber + rightNumber;
+        }
+
+        if (left instanceof String leftString && right instanceof String rightString) {
+            return leftString + rightString;
+        }
+
+        throw new RuntimeError(operator, "Operator '+' requires two numbers or two strings.");
     }
 
     private Object evaluateCall(Expr.Call expression) {
