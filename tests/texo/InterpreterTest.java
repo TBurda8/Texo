@@ -69,7 +69,7 @@ class InterpreterTest {
         assertEquals("One Two", evaluate("\"One\" + \" \" + \"Two\""));
         assertEquals(5.0, evaluate("4 + 1"));
         RuntimeError error = assertThrows(RuntimeError.class, () -> evaluate("\"hello\" + 2"));
-        assertEquals(error.getMessage(), "Operator '+' requires two numbers or two strings.");
+        assertEquals("Operator '+' requires two numbers or two strings.", error.getMessage());
     }
 
     @Test

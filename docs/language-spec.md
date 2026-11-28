@@ -81,14 +81,16 @@ Current rules:
 All numbers are floating point values, and whole numbers are printed without a 
 trailing .0.
 
-Strings currently do not support line breaks or escape sequences. Strings can be concatenated. 
+Strings currently do not support line breaks or escape sequences. Strings can be concatenated
+with '+' operator. Both operands must be strings, combining with another value creates
+a runtime error.
 
 ### 2.6 Operators and Delimiters
 
 | Symbol | Purpose |
 | --- | --- |
 | `=` | Assignment |
-| `+` | Addition and Concatenation |
+| `+` | Addition and string concatenation |
 | `-` | Subtraction |
 | `*` | Multiplication |
 | `/` | Division |

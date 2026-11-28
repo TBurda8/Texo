@@ -20,7 +20,7 @@ All major Texo changes are in this document.
 - JUnit test suite
 - Language Specs and formal grammar
 
-## [1.0.1] - 2026-11-28
+## [1.1.0] - 2026-11-28
 
 ### Added
 

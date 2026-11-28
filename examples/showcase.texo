@@ -20,4 +20,4 @@ start demonstrate
 end
 
 demonstrate();
-print("Forty" + " " + "Nine");
+print "Forty" + " " + "Nine";
