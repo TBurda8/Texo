@@ -1,5 +1,8 @@
 package texo;
 
+/**
+ * Used as a signal to control leaving a function immediately.
+ */
 final class ReturnSignal extends RuntimeException {
     final Token keyword;
     final Object value;

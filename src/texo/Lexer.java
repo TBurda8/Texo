@@ -6,6 +6,9 @@ import java.util.Map;
 
 import static texo.TokenType.*;
 
+/**
+ * Converts Texo source code into positioned tokens.
+ */
 class Lexer {
     private final String source;
     private final List<Token> tokens = new ArrayList<>();

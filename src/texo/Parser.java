@@ -5,6 +5,9 @@ import java.util.List;
 
 import static texo.TokenType.*;
 
+/**
+ * Builds Texo expression and statement trees using recursive descent parsing.
+ */
 class Parser {
     private final List<Token> tokens;
     private final List<String> errors = new ArrayList<>();

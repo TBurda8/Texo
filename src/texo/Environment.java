@@ -3,6 +3,9 @@ package texo;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Stores values for scopes and passes on unfound lookups to enclosing environments.
+ */
 class Environment {
     private final Map<String, Object> values = new HashMap<>();
     private final Environment enclosing;

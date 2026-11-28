@@ -2,6 +2,9 @@ package texo;
 
 import java.util.List;
 
+/**
+ * Runtime representation of a Texo function and its environment.
+ */
 final class TexoFunction implements TexoCallable {
     private final Stmt.Function declaration;
     private final Environment closure;

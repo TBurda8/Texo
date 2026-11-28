@@ -10,6 +10,9 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Executes Texo AST nodes and manages the active runtime environment.
+ */
 class Interpreter {
     private Environment environment;
     private final PrintStream output;
