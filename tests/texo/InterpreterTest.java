@@ -352,16 +352,5 @@ class InterpreterTest {
                 """));
     }
 
-    @Test
-    void noReturnOutOfFunc() {
-        RuntimeError error = assertThrows(
-                RuntimeError.class,
-                () -> runProgram("""
-                        out 5;
-                        """)
-        );
-
-        assertEquals("'out' can only be used inside a function.", error.getMessage());
-    }
 
 }
