@@ -13,6 +13,7 @@ class Parser {
     private final List<String> errors = new ArrayList<>();
 
     private int current = 0;
+    private int functionDepth = 0;
 
     Parser(List<Token> tokens) {
         this.tokens = tokens;
@@ -107,6 +108,10 @@ class Parser {
 
         consume(SEMICOLON, "Expected ';' after returned expression.");
 
+        if (functionDepth == 0) {
+            reportError(keyword, "'out' can only be used inside a function.");
+        }
+
         return new Stmt.Return(keyword, value);
     }
 
@@ -141,9 +146,16 @@ class Parser {
             consume(RIGHT_PAREN, "Expected ')' after parameters.");
         }
 
-        List<Stmt> body = statementsUntil(END);
+        List<Stmt> body;
 
-        consume(END, "Expected 'end' after function body.");
+        functionDepth++;
+
+        try {
+            body = statementsUntil(END);
+            consume(END, "Expected 'end' after function body.");
+        } finally {
+            functionDepth--;
+        }
 
         return new Stmt.Function(name, parameters, body);
     }
@@ -386,7 +398,7 @@ class Parser {
         return tokens.get(current - 1);
     }
 
-    private ParseError error(Token token, String message) {
+    private void reportError(Token token, String message) {
         String location;
 
         if (token.type == EOF) {
@@ -397,9 +409,12 @@ class Parser {
 
         errors.add(
                 "[line " + token.line + ", column " + token.col
-                + "] Parser error " + location + ": " + message
+                        + "] Parser error " + location + ": " + message
         );
+    }
 
+    private ParseError error(Token token, String message) {
+        reportError(token, message);
         return new ParseError();
     }
 

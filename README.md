@@ -48,7 +48,7 @@ Output:
 
 ## Setup
 
-Requirements: JDK 17+, Bash, curl for downloading JUnit
+Requirements: JDK 21+, Bash, curl for downloading JUnit
 
 Clone the repo and run an example:
 

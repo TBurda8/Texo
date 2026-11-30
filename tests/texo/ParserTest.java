@@ -357,4 +357,18 @@ class ParserTest {
         assertTrue(parser.getErrors().stream().anyMatch(error ->
                 error.contains("Expected 'do' after while condition.")));
     }
+
+    @Test
+    void rejectsUnreachableOutOutsideFunction() {
+        Parser parser = createParser("""
+            if false then
+                out 99;
+            end
+            """);
+
+        parser.parse();
+
+        assertTrue(parser.getErrors().stream().anyMatch(error ->
+                error.contains("'out' can only be used inside a function.")));
+    }
 }
