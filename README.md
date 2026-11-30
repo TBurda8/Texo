@@ -8,6 +8,15 @@ Texo programs run from ```.texo``` source files in the terminal.
 
 ![System diagram](docs/Project_Diagram.png)
 
+## The Problem
+
+I want a language I can continuously add features to as I need them and 
+I want to fully understand the language, which Texo does.
+
+## How It Works
+
+Check out the documentation in the design file: [design.md](docs/design.md).
+
 ## V1 Features
 
 Texo V1 supports:
@@ -92,6 +101,23 @@ Texo/
 - [x] Support errors
 - [x] Implement functions and recursion
 - [x] Support scope
+
+### Schedule Feature
+
+- [x] String concatenation using the `+` operator
+    - This replaced the originally planned arrays feature so the extension
+      could remain focused, testable, and complete.
+
+### Future Work
+
+- [ ] Arrays or other collection types
+- [ ] Logical `and` and `or` operators
+- [ ] Modules and imports
+- [ ] Additional standard-library functions
+
+## Demo
+
+[Watch the 4 minute Texo video demo:]()
 
 ## Documentation
 
