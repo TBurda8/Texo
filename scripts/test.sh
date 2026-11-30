@@ -10,7 +10,6 @@ JUNIT_JAR="$LIB_DIRECTORY/junit-platform-console-standalone-$JUNIT_VERSION.jar"
 TEST_OUTPUT="$PROJECT_ROOT/out/tests"
 
 mkdir -p "$LIB_DIRECTORY"
-mkdir -p "$TEST_OUTPUT"
 
 if [[ ! -f "$JUNIT_JAR" ]]; then
     echo "Downloading JUnit $JUNIT_VERSION..."
@@ -21,6 +20,8 @@ if [[ ! -f "$JUNIT_JAR" ]]; then
 fi
 
 "$PROJECT_ROOT/scripts/build.sh"
+
+mkdir -p "$TEST_OUTPUT"
 
 javac \
     -cp "$PROJECT_ROOT/out:$JUNIT_JAR" \
