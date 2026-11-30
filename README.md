@@ -117,7 +117,7 @@ Texo/
 
 ## Demo
 
-[Watch the 4 minute Texo video demo:]()
+[Watch the 4 minute Texo video demo:](https://youtu.be/c3LCGA2fi-s)
 
 ## Documentation
 
